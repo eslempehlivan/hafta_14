@@ -1,0 +1,67 @@
+select sum(sut_lt) /count(sut_lt)
+from alinan_sut
+
+SELECT        *
+FROM            alinan_sut
+WHERE        (sut_lt <
+                             (SELECT        AVG(sut_lt) AS Expr1
+                               FROM            alinan_sut AS alinan_sut_1))
+
+SELECT        *
+FROM            alinan_sut
+WHERE        (musteri_kodu = 229)
+
+
+SELECT       musteri_kodu, SUM(sut_lt)
+FROM            alinan_sut
+GROUP BY musteri_kodu
+
+
+SELECT        musteri_kodu, SUM(sut_lt) 
+FROM            alinan_sut
+WHERE        (musteri_kodu = 229)
+GROUP BY musteri_kodu
+
+SELECT        alinan_sut.musteri_kodu, alinan_sut.sut_tutar, verilen_urun.urun_tutar
+FROM            alinan_sut INNER JOIN
+                         verilen_urun ON alinan_sut.musteri_kodu = verilen_urun.musteri_kodu
+
+
+SELECT        alinan_sut.musteri_kodu, SUM(alinan_sut.sut_tutar) AS Expr1, SUM(verilen_urun.urun_tutar) AS Expr2
+FROM            alinan_sut INNER JOIN
+                         verilen_urun ON alinan_sut.musteri_kodu = verilen_urun.musteri_kodu
+GROUP BY alinan_sut.musteri_kodu
+ORDER BY alinan_sut.musteri_kodu DESC
+
+SELECT        AVG(eslem) 
+FROM            (SELECT        musteri_kodu, SUM(sut_lt)AS eslem
+                          FROM            alinan_sut
+                          GROUP BY musteri_kodu) 
+
+
+SELECT        avg(urun_tutar)
+ from verilen_urun
+
+
+select sum(sut_tutar) 
+from alinan_sut
+where musteri_kodu=203
+
+select sum(sut_tutar) 
+from alinan_sut
+where (tarih between '2014-12-01' and '2014-12-30')
+
+CREATE PROCEDURES ayliksuthesabi(
+@time1 datetime,
+@time2 datetime)
+as
+BEGIN
+select sum(sut_tutar) 
+from alinan_sut
+where (tarih between @time1 and @time2)
+end
+go
+
+EXEC ayliksuthesabi '2014-11-01','2014-12-01'
+
+
